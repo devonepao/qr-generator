@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QR Generator">
+    <meta name="description" content="A beautiful, minimalist QR code generator following Apple Design System principles">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="manifest" href="manifest.json">
+    <title>QR Code Generator</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23000' width='180' height='180'/><rect fill='%23fff' x='20' y='20' width='140' height='140'/><rect fill='%23000' x='30' y='30' width='50' height='50'/><rect fill='%23000' x='100' y='30' width='50' height='50'/><rect fill='%23000' x='30' y='100' width='50' height='50'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23fff' width='180' height='180'/><rect fill='%23000' x='20' y='20' width='140' height='140'/><rect fill='%23fff' x='30' y='30' width='50' height='50'/><rect fill='%23fff' x='100' y='30' width='50' height='50'/><rect fill='%23fff' x='30' y='100' width='50' height='50'/></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Safe area container -->
+    <div class="safe-area-container">
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="app-title">QR Generator</h1>
+                    <p class="app-subtitle">Create beautiful QR codes instantly</p>
+                </div>
+            </header>
+
+            <!-- Main container -->
+            <div class="container">
+                <!-- Input section -->
+                <section class="glass-card input-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Enter Content</h2>
+                        <span id="charCountDisplay" class="char-count"><span id="charCount">0</span>/500</span>
+                    </div>
+                    
+                    <div id="inputWrapper" class="input-wrapper">
+                        <textarea
+                            id="qrInput"
+                            class="qr-input"
+                            placeholder="Paste your URL, text, or phone number here..."
+                            maxlength="500"
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="input-decoration"></div>
+                    </div>
+
+                    <!-- Phone input fields (hidden by default) -->
+                    <div id="phoneInputs" class="input-section-mode hidden">
+                        <div class="mode-inputs-row">
+                            <div class="mode-input-group">
+                                <label for="phoneCountry" class="mode-label">Country Code</label>
+                                <input type="text" id="phoneCountry" class="mode-input" placeholder="e.g., +1">
+                            </div>
+                            <div class="mode-input-group">
+                                <label for="phoneNumber" class="mode-label">Phone Number</label>
+                                <input type="tel" id="phoneNumber" class="mode-input" placeholder="e.g., 1234567890">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WiFi input fields (hidden by default) -->
+                    <div id="wifiInputs" class="input-section-mode hidden">
+                        <div class="mode-input-group">
+                            <label for="wifiSSID" class="mode-label">Network Name (SSID)</label>
+                            <input type="text" id="wifiSSID" class="mode-input" placeholder="Enter WiFi network name">
+                        </div>
+                        <div class="mode-input-group">
+                            <label for="wifiPassword" class="mode-label">Password</label>
+                            <input type="text" id="wifiPassword" class="mode-input" placeholder="Enter WiFi password">
+                        </div>
+                        <div class="mode-input-group">
+                            <label for="wifiSecurity" class="mode-label">Security Type</label>
+                            <select id="wifiSecurity" class="mode-select">
+                                <option value="WPA">WPA/WPA2</option>
+                                <option value="WEP">WEP</option>
+                                <option value="nopass">None (Open)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Quick input buttons -->
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-type="url" title="Generate URL QR code">
+                            <span class="icon">🔗</span>
+                            <span class="label">URL</span>
+                        </button>
+                        <button class="quick-btn" data-type="text" title="Generate text QR code">
+                            <span class="icon">📝</span>
+                            <span class="label">Text</span>
+                        </button>
+                        <button class="quick-btn" data-type="phone" title="Generate phone QR code">
+                            <span class="icon">📱</span>
+                            <span class="label">Phone</span>
+                        </button>
+                        <button class="quick-btn" data-type="wifi" title="Generate WiFi QR code">
+                            <span class="icon">📡</span>
+                            <span class="label">WiFi</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Settings section -->
+                <section class="glass-card settings-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Error Correction -->
+                        <div class="setting-item">
+                            <label for="errorCorrection" class="setting-label">Error Correction</label>
+                            <select id="errorCorrection" class="select-input">
+                                <option value="L">Low (7%)</option>
+                                <option value="M" selected>Medium (15%)</option>
+                                <option value="Q">Quartile (25%)</option>
+                                <option value="H">High (30%)</option>
+                            </select>
+                        </div>
+
+                        <!-- QR Size -->
+                        <div class="setting-item">
+                            <label for="qrSize" class="setting-label">Size</label>
+                            <input type="range" id="qrSize" class="range-input" min="200" max="600" value="300" step="50">
+                            <span class="size-display"><span id="sizeDisplay">300</span>px</span>
+                        </div>
+
+                        <!-- Transparent Background -->
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="transparentBg" class="checkbox-input">
+                                <span class="checkmark"></span>
+                                Transparent Background
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- QR Code display section -->
+                <section class="glass-card qr-display-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Your QR Code</h2>
+                    </div>
+
+                    <div class="qr-preview-container">
+                        <div id="qrCode" class="qr-code-canvas">
+                            <div class="empty-state">
+                                <div class="empty-icon">📌</div>
+                                <p class="empty-text">Enter content to generate QR code</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="action-buttons">
+                        <button id="downloadBtn" class="btn btn-primary" disabled>
+                            <span class="btn-icon">⬇️</span>
+                            <span class="btn-text">Download PNG</span>
+                        </button>
+                        <button id="copyBtn" class="btn btn-secondary" disabled>
+                            <span class="btn-icon">📋</span>
+                            <span class="btn-text">Copy Image</span>
+                        </button>
+                        <button id="clearBtn" class="btn btn-secondary">
+                            <span class="btn-icon">🗑️</span>
+                            <span class="btn-text">Clear</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p class="footer-text">Open Source</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

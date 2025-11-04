@@ -1,0 +1,41 @@
+# GitHub Pages Configuration
+# This file tells GitHub Pages which settings to use
+
+# Theme (optional - we're using custom CSS)
+# theme: 
+
+# Plugins
+plugins:
+  - jekyll-feed
+
+# Exclude files from Jekyll processing
+exclude:
+  - .github
+  - .gitignore
+  - CNAME
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# Keep all files that don't match Jekyll patterns
+keep_files:
+  - .git
+  - .gitignore
+
+# Markdown engine
+markdown: kramdown
+
+# Site settings for metadata
+title: QR Code Generator
+description: A beautiful QR code generator following Apple Design System principles
+url: https://devonepao.github.io
+baseurl: /qr-generator
+
+# Social media
+social:
+  links:
+    - https://github.com/devonepao/qr-generator
+
+# Other settings
+locale: en_US
